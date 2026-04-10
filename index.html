@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profil Mahasiswa Informatika · 2026</title>
+  <!-- Font Awesome untuk ikon (opsional tapi mempercantik) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* ===== RESET & BASE ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+      font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+    }
+
+    body {
+      background: #f5f9ff;
+      color: #1a2b4c;
+      line-height: 1.6;
+    }
+
+    /* ===== LAYOUT UTAMA: CONTAINER DIV ===== */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ===== HEADER & NAVIGASI (div + span) ===== */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 0;
+      border-bottom: 2px solid rgba(25, 118, 210, 0.2);
+      flex-wrap: wrap;
+    }
+
+    .logo h1 {
+      font-size: 1.8rem;
+      font-weight: 700;
+    }
+
+    .logo span {
+      color: #1976d2;
+      background: linear-gradient(145deg, #1565c0, #0d47a1);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 800;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 600;
+      color: #1e3a6f;
+      transition: 0.2s;
+      font-size: 1.05rem;
+    }
+
+    .nav-links a:hover {
+      color: #0d47a1;
+      border-bottom: 3px solid #1976d2;
+    }
+
+    /* ===== SECTION CARD STYLE (pembungkus div) ===== */
+    .section-card {
+      background: white;
+      border-radius: 28px;
+      padding: 2rem 2.2rem;
+      margin: 2.2rem 0;
+      box-shadow: 0 12px 28px rgba(0, 20, 50, 0.08);
+      border: 1px solid #e9eef4;
+      transition: transform 0.2s ease;
+    }
+
+    h2 {
+      font-size: 2rem;
+      margin-bottom: 1.5rem;
+      color: #0b2b4a;
+      border-left: 8px solid #1976d2;
+      padding-left: 1.5rem;
+    }
+
+    h2 i {
+      color: #1565c0;
+      margin-right: 10px;
+    }
+
+    h3 {
+      font-size: 1.5rem;
+      margin: 1.5rem 0 1rem;
+      color: #1e3a6f;
+    }
+
+    /* ===== FLEX & GRID untuk gambar dan konten ===== */
+    .profile-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .profile-img {
+      flex: 1 1 260px;
+      text-align: center;
+    }
+
+    .profile-img img {
+      width: 100%;
+      max-width: 300px;
+      border-radius: 40% 60% 30% 70% / 50% 40% 60% 50%;
+      box-shadow: 0 20px 30px -8px rgba(13, 71, 161, 0.25);
+      border: 4px solid white;
+      transition: 0.3s;
+    }
+
+    .profile-img img:hover {
+      border-radius: 20px;
+    }
+
+    .profile-text {
+      flex: 2 1 400px;
+    }
+
+    /* list styling */
+    ul, ol {
+      padding-left: 1.8rem;
+      margin: 1.2rem 0;
+    }
+
+    li {
+      margin: 0.5rem 0;
+    }
+
+    /* span highlight */
+    .highlight {
+      background: #e3f2fd;
+      color: #0d47a1;
+      font-weight: 700;
+      padding: 0.2rem 0.5rem;
+      border-radius: 24px;
+      display: inline-block;
+      margin: 0.1rem 0;
+    }
+
+    .badge {
+      background: #1565c0;
+      color: white;
+      font-size: 0.8rem;
+      border-radius: 50px;
+      padding: 0.2rem 0.9rem;
+      margin-left: 8px;
+    }
+
+    /* hyperlink style */
+    a {
+      color: #0a4b9a;
+      font-weight: 500;
+    }
+
+    a.btn-link {
+      display: inline-block;
+      background: #1976d2;
+      color: white;
+      padding: 0.6rem 1.8rem;
+      border-radius: 40px;
+      text-decoration: none;
+      font-weight: 600;
+      margin-top: 0.8rem;
+      transition: 0.2s;
+      border: 1px solid transparent;
+    }
+
+    a.btn-link:hover {
+      background: #0d355e;
+      box-shadow: 0 6px 12px rgba(25, 118, 210, 0.3);
+    }
+
+    /* form styling */
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    label {
+      font-weight: 600;
+      display: block;
+      margin-bottom: 0.4rem;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 0.9rem 1.2rem;
+      border: 1.5px solid #ccdbe9;
+      border-radius: 30px;
+      font-size: 1rem;
+      background: #fafcff;
+      transition: 0.2s;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      border-color: #1976d2;
+      outline: none;
+      box-shadow: 0 0 0 4px rgba(25,118,210,0.15);
+    }
+
+    button {
+      background: #0d47a1;
+      color: white;
+      border: none;
+      padding: 0.9rem 2.4rem;
+      font-size: 1.1rem;
+      font-weight: bold;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: 0.2s;
+      border: 1px solid #0a377e;
+    }
+
+    button:hover {
+      background: #072a5e;
+      transform: scale(1.02);
+    }
+
+    /* footer */
+    .footer {
+      margin-top: 2.5rem;
+      padding: 2rem 0;
+      text-align: center;
+      border-top: 1px solid #cbd6e6;
+      color: #2c3e5c;
+    }
+
+    .footer span {
+      color: #1565c0;
+      font-weight: 700;
+    }
+
+    /* utility */
+    .deadline-banner {
+      background: #fff8e1;
+      padding: 0.8rem 1.5rem;
+      border-radius: 60px;
+      display: inline-block;
+      margin: 1rem 0;
+      border-left: 6px solid #ff8f00;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== PEMBUNGKUS UTAMA (DIV) ===== -->
+<div class="container">
+
+  <!-- ===== HEADER: HOME (section 1) ===== -->
+  <div class="navbar">
+    <div class="logo">
+      <h1><span>📘 IF</span> · Mahasiswa</h1>
+    </div>
+    <div class="nav-links">
+      <a href="#home">🏠 Home</a>
+      <a href="#profil">👤 Profil</a>
+    </div>
+  </div>
+
+  <!-- ========================================= -->
+  <!-- SECTION 1: HOME (intro + gambar + heading) -->
+  <!-- ========================================= -->
+  <section id="home">
+    <div class="section-card">
+      <h2><i class="fas fa-laptop-code"></i> Selamat Datang di <span>Profil Informatika</span></h2>
+      <div class="profile-grid">
+        <div class="profile-img">
+          <!-- GAMBAR (sesuai permintaan) -->
+          <img 
+            src="WhatsApp Image 2026-04-10 at 07.51.27.jpeg" 
+            alt="Mahasiswa Informatika coding"
+            title="Foto profil representatif - Mahasiswa Informatika"
+          >
+          <p style="margin-top: 0.8rem;"><i class="fas fa-camera"></i> <span class="highlight">Mahasiswa IF 2026</span></p>
+        </div>
+        <div class="profile-text">
+          <h3>Halo, saya <span>Husein Fahroni Hota</span> <span class="badge">Informatika 2024018021</span></h3>
+          <!-- PARAGRAF -->
+          <p>Mahasiswa <strong>Teknik Informatika</strong> dengan ketertarikan pada <span>pengembangan web, kecerdasan buatan, dan UI/UX</span>. Website ini adalah profil digital sekaligus portofolio awal.</p>
+          
+          <!-- LIST (unordered) -->
+          <p><i class="fas fa-check-circle" style="color:#1976d2;"></i> <span class="highlight">Keahlian utama:</span></p>
+          <ul>
+            <li>Pemrograman: <span>JavaScript, Python, C++</span></li>
+            <li>Framework: React, Flask, Tailwind</li>
+            <li>Database: MySQL, MongoDB</li>
+          </ul>
+          <!-- Hyperlink pertama (internal + eksternal) -->
+          <a href="#profil" class="btn-link"><i class="fas fa-arrow-down"></i> Lihat profil lengkap</a>
+          <a href="https://github.com/" target="_blank" style="margin-left: 16px;" class="btn-link" rel="noopener"><i class="fab fa-github"></i> GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 2: TENTANG / PROFIL SINGKAT (heading+paragraf) ===== -->
+  <section id="profil">
+    <div class="section-card">
+      <h2><i class="fas fa-user-graduate"></i> Profil <span>Mahasiswa</span></h2>
+      <div>
+        <p><span class="highlight">Nama lengkap:</span> Husein Fahroni Hota · <span class="highlight">NIM:</span> 2024018021</p>
+        <p><span class="highlight">Program Studi:</span> Teknik Informatika · Fakultas TEKNIK</p>
+        <!-- list terurut (ordered list) -->
+        <p><strong>📌 Target studi :</strong></p>
+        <ol>
+          <li>Menyelesaikan skripsi tepat waktu</li>
+          <li>Mengikuti program <span>Google Summer of Code</span></li>
+          <li>Membangun startup edutech kecil</li>
+        </ol>
+        <!-- Hyperlink internal -->
+        <p><a href="#kontak"><i class="fas fa-envelope"></i> Huseinfahroni00@gmail.com</a></p>
+      </div>
+    </div>
+  </section>
+  <!-- ===== SECTION 4: PORTOFOLIO SINGKAT (gambar + hyperlink) ===== -->
+  <section>
+    <div class="section-card">
+      <h2><i class="fas fa-folder-open"></i> Proyek & <span>Portofolio</span></h2>
+      <div style="display: flex; gap: 25px; flex-wrap: wrap;">
+        <div style="flex:1; min-width:200px;">
+          <!-- gambar kedua (representatif) -->
+          <img src="https://images.pexels.com/photos/1181675/pexels-photo-1181675.jpeg?auto=compress&cs=tinysrgb&w=400" alt="coding project" style="width:100%; border-radius: 24px; box-shadow: 0 8px 14px rgba(0,0,0,0.05);">
+          <p style="margin-top: 10px;"><i class="fas fa-code"></i><span></span></p>
+        </div>
+        <div style="flex:1;">
+          <p><span class="highlight">Beberapa proyek terbaru:</span></p>
+          <ul>
+            <li>🌐 Website profil ini (HTML/CSS murni) sebagai submission.</li>
+          </ul>
+          <!-- hyperlink -->
+          <a href="#" class="btn-link" style="background:#2c3e5c;"><i class="fab fa-github"></i> Lihat repositori</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 5: KEAHLIAN TEKNIS (list + span) ===== -->
+  <section>
+    <div class="section-card">
+      <h2><i class="fas fa-cogs"></i> Keahlian <span>Teknis</span></h2>
+      <div style="display: flex; gap: 2rem; flex-wrap: wrap;">
+        <div>
+          <p><span class="highlight">Frontend</span></p>
+          <ul><li>HTML5, CSS3, JavaScript (ES6+)</li><li>React, Bootstrap</li></ul>
+        </div>
+        <div>
+          <p><span class="highlight">Backend & DB</span></p>
+          <ul><li>Node.js, Python (Flask)</li><li>MySQL, MongoDB</li></ul>
+        </div>
+        <div>
+          <p><span class="highlight">Tools</span></p>
+          <ul><li>Git, Docker, Figma</li><li>VS Code, Postman</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
